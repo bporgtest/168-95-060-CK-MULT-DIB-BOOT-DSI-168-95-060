@@ -1,0 +1,99 @@
+Notes on DIB_BOOT code versions
+===============================
+
+DIB_BOOT is the boot loader program which
+run on the Accuray Device Interface Board and allows 
+the application program to be upgraded via the RS485 serial link.
+
+
+Items for future Versions:
+--------------------------
+
+2.  Fix comm bug if host times out and starts
+sending new message before DIB responds.  Somehow
+gets comm locked up?
+
+3.  Add POST Error codes
+-Watchdog, Flash reset etc
+
+4.  Add Watchdog
+
+5.  Consider 50mhz for faster CRC's
+
+
+Version 1.11 - Sept 22, 2011
+----------------------------
+DIB: Mode:Boot Ver:1.11 - 9/22/11  Bootload Ver:1.10  PV:1 HWCFG:0
+Boot CRC: 3D9Dh OK
+File: DBB_V111.OMF
+
+1)  Fix CFG VDD Bug
+In cfg_save() the VDD threshold is not correctly set.
+This caused a reset in cfg_save().
+This bug was introduced in V1.10.
+
+2)  Remove Auto CFG Load
+Now CFG defaults are not automatically loaded on init().
+This must be handled by application.
+
+3)  Hardcoded BAUD at 500K
+This avoids needed config[CFG_BAUD_DIV];
+
+Version 1.10 - August 22, 2011
+-----------------------------
+
+DIB: Mode:Boot Ver:1.10 - 8/22/11  Bootload Ver:1.10  PV:1 HWCFG:0
+Boot CRC: 914Fh OK
+File: DBB_V110.OMF
+
+1)  Fix VDD Bug
+Now the VDD monitor will be kept at the Low Threshold except when
+Flash programming.  This overcomes a bug in the silicon that causes
+the VDD output to drop to the low level (2.2V) instead of normal 2.6V, 
+and results in a continuous reset lockup.
+
+
+Version 1.01 - March 17, 2011
+-----------------------------
+Boot Ver:1.01 - 3/17/11
+Boot CRC: 4E93h
+File: DBB_V101.OMF
+
+1)  P3.7 is Input
+
+Now P3.7 is setup as Digital input
+to avoid conflicting with VAMM analog input
+on AMM board.   Doesn't affect other boards.
+
+Move UART_BLIP from P3.7 to P2.3 (DO4)
+
+2) Reverse BOOT Version
+Boot version minor/major were reported swapped
+in comm report.
+
+3) Don't report Boot CRC Valid if Bypassed
+If Boot CRC is bypassed with 0x1234, don't
+set Valid flag in DIB_CKCRC_CMD.
+
+
+Version 1.00  -  July 1, 2010
+-----------------------------
+Boot CRC: B489h OK
+File:  HPB_V100.OMF
+
+** Preliminary version **
+
+From HP_BOOT V1.0 4/18/2008
+
+Changes:
+1)  Change version to 1.00
+
+Changes from HP_BOOT:
+  a) C8051F501 MCU
+  b) Different I/O ports
+  c) No CRC hardware - use SW
+  d) DIPSW4 stops in boot loader
+
+
+
+
